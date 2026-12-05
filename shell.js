@@ -1,50 +1,82 @@
 (() => {
-  const siteHead = document.querySelector('.site-head');
-  const menuButton = document.querySelector('.menu-toggle');
-  const primary = siteHead?.querySelector('nav');
   const arabic = document.documentElement.lang === 'ar';
-  const compact = window.matchMedia('(max-width: 980px)');
+  const drawer = document.querySelector('.oc-drawer');
 
-  if (siteHead && menuButton && primary) {
-    const contact = siteHead.querySelector('.mast-contact');
-    if (contact && !primary.querySelector('.mobile-contact')) {
-      const mobileContact = contact.cloneNode(true);
-      mobileContact.className = 'mobile-contact';
-      primary.append(mobileContact);
-    }
-    function setMainMenu(open, returnFocus = false) {
-      const expanded = open && compact.matches;
-      siteHead.classList.toggle('open', expanded);
-      menuButton.setAttribute('aria-expanded', String(expanded));
-      menuButton.setAttribute('aria-label', arabic
-        ? (expanded ? 'إغلاق القائمة الرئيسية' : 'فتح القائمة الرئيسية')
-        : (expanded ? 'Close main menu' : 'Open main menu'));
-      if (returnFocus && compact.matches) menuButton.focus();
-    }
+  if (drawer) {
+    const trigger = drawer.querySelector('.oc-trigger');
+    const panel = drawer.querySelector('.oc-panel');
+    const dialog = document.createElement('dialog');
 
-    setMainMenu(false);
-    menuButton.addEventListener('click', () => setMainMenu(!siteHead.classList.contains('open')));
-    menuButton.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowDown' || !compact.matches) return;
-      event.preventDefault();
-      setMainMenu(true);
-      primary.querySelector('a')?.focus();
-    });
-    document.addEventListener('click', event => {
-      if (!siteHead.contains(event.target) || event.target.closest('a')) setMainMenu(false);
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && siteHead.classList.contains('open')) {
-        event.preventDefault();
-        setMainMenu(false, true);
+    // The same navigation is a native details disclosure without JS and in
+    // browsers without modal support. The enhanced view uses browser focus
+    // trapping, Escape handling and top-layer isolation.
+    if (trigger && panel && typeof dialog.showModal === 'function') {
+      const closeButton = panel.querySelector('.oc-dismiss');
+      const primary = panel.querySelector('.oc-primary');
+      const services = panel.querySelector('.oc-services');
+      const small = window.matchMedia('(max-width: 720px)');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let timer;
+
+      dialog.className = 'oc-dialog';
+      dialog.id = 'oc-site-menu';
+      dialog.setAttribute('aria-label', arabic ? 'القائمة الرئيسية' : 'Main menu');
+      document.body.append(dialog);
+      dialog.append(panel);
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-controls', dialog.id);
+      trigger.setAttribute('aria-expanded', 'false');
+
+      function openMenu(fromKeyboard = false) {
+        if (dialog.open) return;
+        services.open = !small.matches;
+        trigger.setAttribute('aria-expanded', 'true');
+        document.documentElement.classList.add('oc-modal-open');
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        const target = fromKeyboard ? primary.querySelector('a') : closeButton;
+        target.focus({ preventScroll: true });
       }
-    });
-    // This is a disclosure, not a modal: Tab continues into the page naturally.
-    siteHead.addEventListener('focusout', event => {
-      if (event.relatedTarget && !siteHead.contains(event.relatedTarget)) setMainMenu(false);
-    });
-    compact.addEventListener('change', () => setMainMenu(false));
-    window.addEventListener('pagehide', () => setMainMenu(false));
+
+      function closeMenu(animate = true) {
+        if (!dialog.open) return;
+        if (animate && !reduced.matches) {
+          if (dialog.hasAttribute('data-closing')) return;
+          dialog.setAttribute('data-closing', '');
+          // Fallback for engines that drop animationend when a tab is hidden.
+          timer = window.setTimeout(() => closeMenu(false), 270);
+        } else {
+          window.clearTimeout(timer);
+          dialog.close();
+          dialog.removeAttribute('data-closing');
+          document.documentElement.classList.remove('oc-modal-open');
+          trigger.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        openMenu();
+      });
+      trigger.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          openMenu(true);
+        }
+      });
+      closeButton.addEventListener('click', () => closeMenu());
+      dialog.addEventListener('cancel', event => {
+        event.preventDefault();
+        closeMenu();
+      });
+      dialog.addEventListener('animationend', event => {
+        if (event.target === dialog && event.animationName === 'oc-drawer-leave') closeMenu(false);
+      });
+      dialog.addEventListener('click', event => {
+        if (event.target.closest('a[href]')) closeMenu(false);
+      });
+      window.addEventListener('pagehide', () => closeMenu(false));
+    }
   }
 
 })();

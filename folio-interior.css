@@ -1,0 +1,230 @@
+/* Reading and enquiry layouts for the public service and company pages. */
+#main.folio-interior {
+  --page-ink: #0b1930;
+  --page-soft: #f2f5f8;
+  --page-muted: #43546a;
+  --page-rule: #cdd6df;
+  --page-blue: #2453d8;
+  --page-width: var(--content-width, 90rem);
+  --page-space: clamp(3.75rem, 7.8vw, 8rem);
+  color: var(--page-ink);
+  background: white;
+  text-align: start;
+}
+.folio-interior *, .folio-interior *::before, .folio-interior *::after {box-sizing:border-box}
+.folio-interior :where(h1,h2,p,figure,dl,dd) {margin:0}
+.folio-wrap {width:min(calc(100% - var(--page-gutter) * 2), var(--page-width)); margin-inline:auto}
+.folio-section {padding-block:var(--page-space)}
+#main.folio-interior img {display:block; max-width:100%}
+#main.folio-interior :is(h1,h2,dt,strong) {color:inherit; text-wrap:balance; word-break:normal; overflow-wrap:break-word}
+#main.folio-interior h1 {
+  max-width:19ch;
+  font-size:clamp(3.15rem,6.2vw,6.4rem);
+  font-weight:570;
+  line-height:1.01;
+  letter-spacing:-.058em;
+}
+#main.folio-interior h2 {max-width:22ch; font-size:clamp(2rem,3.6vw,3.7rem); line-height:1.09; font-weight:550; letter-spacing:-.045em}
+:lang(ar) #main.folio-interior h1 {font-size:clamp(2.55rem,5.3vw,5.6rem); letter-spacing:0; line-height:1.25; font-weight:560}
+:lang(ar) #main.folio-interior h2 {font-size:clamp(1.8rem,3.05vw,3.2rem); letter-spacing:0; line-height:1.37}
+#main.folio-interior :is(p,dd) {max-width:62ch; font-size:clamp(1rem,1.15vw,1.13rem); line-height:1.72}
+:lang(ar) #main.folio-interior :is(p,dd) {line-height:1.88}
+.folio-interior .folio-crumb {display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; min-height:3.55rem; padding-block:.6rem; font-size:.875rem; line-height:1.55; color:inherit}
+.folio-crumb a {color:inherit; display:inline-flex; align-items:center; min-height:2.75rem; text-decoration:none}
+.folio-crumb a:hover {text-decoration:underline; text-underline-offset:.24em}
+.folio-crumb [aria-hidden]{opacity:.5}
+.folio-interior :is(a,button,summary,input,textarea,select):focus-visible {outline:3px solid #3170ee; outline-offset:4px}
+.folio-interior :is(.folio-service-cover,.folio-enquire,.folio-contact-top,.folio-network-cover) :is(a,button):focus-visible{outline-color:#a6d9ff}
+#main.folio-interior .folio-kicker {font-size:.9rem; font-weight:620; line-height:1.55; margin:0 0 1.05rem; color:var(--page-blue)}
+.folio-interior .folio-pill, .folio-interior .submission-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.45rem; min-height:3.15rem; width:fit-content;
+  padding:.78rem 1.5rem; border:1px solid transparent; border-radius:2rem; background:var(--page-blue);
+  color:white; font:inherit; font-size:.97rem; font-weight:600; line-height:1.5; text-decoration:none; text-align:center;
+  cursor:pointer; transition:background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.folio-interior .folio-pill:hover,.folio-interior .submission-button:enabled:hover {background:#173da9; color:white}
+.folio-interior .folio-pill--light {color:var(--page-ink); background:white}
+.folio-interior .folio-pill--light:hover {color:var(--page-ink); background:#dce9ff}
+.folio-interior .folio-inline,.folio-interior .brief-option {
+  display:inline-flex; align-items:center; min-height:2.75rem; padding:.35rem 0; width:fit-content; border:0;
+  background:transparent; color:var(--page-blue); font:inherit; font-size:1rem; font-weight:620; line-height:1.6;
+  text-align:start; text-decoration:underline; text-underline-offset:.33em; text-decoration-thickness:1px; cursor:pointer;
+}
+.folio-interior .folio-inline:hover, .folio-interior .brief-option:hover {text-decoration-thickness:2px}
+.folio-interior :is([id="scope"],[id="enquire"],[id="services"],[id="contact"],[id="application"]) {scroll-margin-top:9.5rem}
+
+/* The service cover is a reading desk paired with a full-height photograph. */
+.folio-service-cover {color:white; background:var(--page-ink); overflow:clip}
+.folio-service-cover .folio-crumb {color:#bdcbe0}
+.folio-cover-grid {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:clamp(2rem,6vw,7rem); align-items:stretch}
+.folio-cover-grid header {display:flex; align-items:flex-start; flex-direction:column; justify-content:center; padding-block:clamp(2rem,5.8vw,6rem) clamp(3rem,6vw,6rem)}
+#main.folio-interior .folio-cover-grid .folio-kicker {color:#c5d5fa}
+#main.folio-interior .folio-cover-grid h1 {font-size:clamp(3rem,5.2vw,5.5rem); max-width:17ch}
+:lang(ar) #main.folio-interior .folio-cover-grid h1 {font-size:clamp(2.4rem,4.5vw,4.7rem); max-width:18ch}
+#main.folio-interior .folio-cover-grid header > p:not(.folio-kicker) {margin-top:1.5rem; color:#e1e8f4; max-width:52ch}
+.folio-cover-grid .folio-pill {margin-top:1.8rem}
+.folio-interior .folio-service-photo {
+  position:relative; overflow:hidden; min-width:0; min-height:clamp(24rem,35.5vw,34rem);
+  margin-inline-end:calc(-1 * var(--page-gutter)); background:#233951; isolation:isolate;
+}
+.folio-service-photo img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.folio-service-photo figcaption {
+  position:absolute; bottom:.85rem; inset-inline-end:.95rem; max-width:90%; color:white; border-radius:.2rem;
+  background:rgba(10,23,41,.78); padding:.3rem .6rem; font-size:.78rem; line-height:1.5;
+}
+.folio-chapters {background:white; border-bottom:1px solid var(--page-rule)}
+.folio-chapters > div, .folio-chapters > div > div {display:flex; align-items:center; gap:clamp(1rem,3.5vw,3rem)}
+.folio-chapters > div {justify-content:space-between; min-height:4.25rem}
+.folio-chapters span {color:var(--page-muted); font-size:.88rem; font-weight:560}
+.folio-chapters a {
+  display:inline-flex; align-items:center; min-height:3.75rem; color:var(--page-ink); text-decoration:none;
+  font-size:.96rem; font-weight:580; position:relative; line-height:1.55;
+}
+.folio-chapters a[aria-current],.folio-chapters a:hover {color:var(--page-blue)}
+.folio-chapters a::after {position:absolute; content:""; bottom:0; inset-inline:0; height:2px; background:currentColor; transform:scaleX(0); transition:transform .24s ease}
+.folio-chapters a:is(:hover,:focus-visible,[aria-current])::after {transform:scaleX(1)}
+.folio-scope,.folio-enquire-grid,.folio-method {display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(2rem,9vw,10rem)}
+.folio-scope dl {margin:0}
+.folio-scope dl > div {display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.15fr); gap:clamp(1.2rem,2.6vw,3rem); padding:1.65rem 0; border-top:1px solid var(--page-rule)}
+.folio-scope dl > div:last-child {border-bottom:1px solid var(--page-rule)}
+.folio-scope dt, .folio-beliefs dt {font-size:clamp(1.15rem,1.65vw,1.6rem); font-weight:620; line-height:1.37; letter-spacing:-.025em}
+:lang(ar) .folio-scope dt, :lang(ar) .folio-beliefs dt {letter-spacing:0; line-height:1.6}
+#main.folio-interior .folio-scope dd {color:var(--page-muted)}
+.folio-enquire {background:#173bb1; color:white}
+.folio-enquire-grid {padding-block:clamp(3.45rem,6vw,6.4rem); align-items:start}
+#main.folio-interior .folio-enquire p {color:#f0f4ff}
+.folio-enquire .folio-pill {margin-top:1.5rem}
+.folio-related {display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:clamp(3rem,6vw,7rem)}
+.folio-directory {display:grid; align-content:start}
+#main.folio-interior .folio-directory > p {font-size:.92rem; color:var(--page-muted); margin-bottom:1rem; font-weight:620}
+.folio-directory a {display:block; width:100%; border-top:1px solid var(--page-rule); padding:1rem 0; text-decoration:none; color:var(--page-ink); font-weight:550}
+.folio-directory a:hover,.folio-directory a[aria-current]{color:var(--page-blue)}
+.folio-directory a[aria-current] {font-weight:700}
+.folio-more .folio-inline {margin-top:1.15rem}
+.folio-next {grid-column:1/-1; display:flex; justify-content:space-between; align-items:baseline; gap:1.5rem; color:var(--page-ink); text-decoration:none; border-top:1px solid var(--page-rule); padding-block:1.8rem .25rem}
+.folio-next span {color:var(--page-muted); font-size:.92rem}
+.folio-next strong {font-size:clamp(1.2rem,2.5vw,2.5rem); font-weight:560; line-height:1.35}
+.folio-next:hover strong {color:var(--page-blue)}
+
+/* Company pages each use their primary subject as the lead visual. */
+.folio-page-title {display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:end; gap:clamp(2rem,7vw,8rem); padding-block:clamp(2.25rem,5vw,5rem) clamp(2.7rem,5vw,5.2rem)}
+#main.folio-interior .folio-page-title > p {color:var(--page-muted); max-width:49ch}
+.folio-about-photo {overflow:hidden; background:var(--page-soft)}
+.folio-about-photo img {height:clamp(18rem,33vw,35rem); width:100%; object-fit:cover; object-position:center 46%}
+.folio-name {display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); align-items:center; gap:clamp(2rem,9vw,10rem)}
+.folio-name-clock {display:grid; place-items:center; min-height:14rem; height:clamp(14rem,23vw,25rem); background:#edf2f8}
+.folio-dial {width:clamp(8rem,14vw,14rem); aspect-ratio:1; position:relative; display:block; border:2px solid var(--page-ink); border-radius:50%; background:repeating-conic-gradient(from -1deg,var(--page-ink) 0deg 2deg,transparent 2deg 30deg)}
+.folio-dial::before {content:''; position:absolute; inset:8%; background:#edf2f8; border-radius:50%}
+.folio-dial::after {content:''; position:absolute; width:6%; height:6%; top:47%; left:47%; background:var(--page-blue); border-radius:50%}
+.folio-dial :is(i,b) {position:absolute; width:2.5%; left:48.75%; bottom:50%; height:38%; background:var(--page-ink); transform-origin:center bottom; border-radius:.2rem}
+.folio-dial b {height:28%; width:4%; left:48%; transform:rotate(240deg); background:var(--page-blue)}
+#main.folio-interior .folio-name h2 {margin-bottom:1.1rem}
+.folio-about-beliefs {color:white; background:var(--page-ink)}
+.folio-beliefs {display:grid; grid-template-columns:1fr 1fr; gap:clamp(2.5rem,9vw,9rem); padding-block:clamp(3rem,6vw,6rem)}
+.folio-beliefs dt {color:#c2d6ff}
+#main.folio-interior .folio-beliefs dd {color:white; font-size:clamp(1.15rem,1.7vw,1.75rem); margin-top:.8rem; max-width:36ch}
+#main.folio-interior .folio-method p + p {margin-top:1rem}
+.folio-method .folio-pill {margin-top:1.5rem}
+.folio-network-cover {background:var(--page-ink); color:white; padding-bottom:clamp(1.5rem,3.2vw,3.5rem)}
+.folio-network-cover .folio-crumb {color:#c2cfe0}
+#main.folio-interior .folio-network-cover .folio-page-title > p {color:#d5e0ee}
+.folio-network-map {position:relative}
+.folio-network-map img {width:100%; height:auto; max-height:30rem; object-fit:contain; background:#14273e}
+.folio-network-map figcaption {display:block; font-size:.875rem; color:#c3d1e5; margin-top:.75rem}
+.folio-network .folio-scope dl > div {grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}
+
+.folio-career-hero {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:clamp(2rem,8vw,8rem); align-items:center; padding-block:1rem clamp(2.8rem,5vw,5rem)}
+.folio-career-photo {overflow:hidden; background:var(--page-soft)}
+.folio-career-photo img {width:100%; height:clamp(19rem,30vw,32rem); object-fit:cover; object-position:center 57%}
+#main.folio-interior .folio-career-hero h1 {margin-bottom:1.3rem}
+.folio-career-hero .folio-pill,.folio-contact-top .folio-pill {margin-top:1.45rem}
+.folio-form-area {background:var(--page-soft); padding-block:var(--page-space)}
+.folio-form-grid {display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:start; gap:clamp(2rem,8vw,8rem)}
+#main.folio-interior .folio-form-grid header > p {margin-top:1rem; color:var(--page-muted)}
+.folio-form-grid header > .brief-option {margin-top:.9rem}
+.folio-form-surface {background:white; border-top:3px solid var(--page-blue); padding:clamp(1.35rem,3vw,3rem); min-width:0; box-shadow:0 8px 36px rgba(10,30,60,.055)}
+.folio-interior .submission-form {display:grid; gap:1.15rem; margin:0}
+.folio-interior .submission-form label {display:grid; gap:.5rem; font:inherit; font-size:.95rem; font-weight:600; line-height:1.5}
+.folio-interior .submission-form :is(input:not([type=checkbox]),select,textarea) {
+  width:100%; min-width:0; max-width:100%; min-height:3.2rem; font:inherit; font-size:1rem; line-height:1.55;
+  background-color:white; border:1px solid #9caebe; border-radius:.3rem; color:var(--page-ink); padding:.67rem .85rem;
+}
+.folio-interior .submission-form select {appearance:none; padding-inline-end:2.3rem; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' fill='none' stroke='%230b1930' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right .8rem center}
+:lang(ar) .folio-interior .submission-form select {background-position:left .8rem center}
+.folio-interior .submission-form textarea {min-height:8.5rem; resize:vertical}
+.folio-interior .submission-form input[type=file] {padding:.48rem; color:var(--page-muted); font-size:.9rem}
+.folio-interior .submission-form ::file-selector-button {margin-inline-end:.8rem; color:#153b91; background:#edf2fd; padding:.5rem .7rem; border:0; border-radius:.2rem; white-space:normal; font:inherit}
+.folio-interior .submission-form .application-consent {display:flex; flex-direction:row; align-items:flex-start; gap:.65rem; font-size:.9rem; font-weight:440; line-height:1.75; color:var(--page-muted)}
+.folio-interior .submission-form .application-consent input {margin:.2rem 0; accent-color:var(--page-blue); flex:none; width:1.15rem; height:1.15rem}
+.folio-interior .submission-form .cv-hint {font-size:.85rem; color:var(--page-muted); margin-top:-.65rem}
+.folio-interior .submission-form .submission-result:empty {display:none}
+.folio-interior .submission-button:disabled {cursor:not-allowed; background:#56657f; color:white}
+.folio-contact-top {background:var(--page-ink); color:white}
+.folio-contact-top .folio-crumb {color:#c6d2e4}
+#main.folio-interior .folio-contact-top .folio-page-title p {color:#dce6f4}
+.folio-contact-channels {display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5rem; border-top:1px solid #43516a; padding-block:1.6rem 2rem}
+.folio-contact-channels > div {display:grid; justify-items:start; align-content:start; gap:.2rem}
+.folio-contact-channels > div > span:first-child {font-size:.875rem; color:#c8d6e6; font-weight:500}
+.folio-contact-channels a,.folio-time {display:inline-flex; align-items:center; min-height:2.7rem; color:white; font-size:clamp(1.05rem,1.7vw,1.65rem); font-weight:500; text-decoration:none}
+.folio-time {font-variant-numeric:tabular-nums}
+.folio-contact-channels a:hover {text-decoration:underline; text-underline-offset:.25em}
+.folio-form-related {background:var(--page-soft); padding-block:clamp(2rem,4vw,4rem)}
+.folio-form-related > div {display:flex; justify-content:space-between; align-items:center; gap:1.5rem}
+#main.folio-interior .folio-form-related h2 {font-size:clamp(1.4rem,2.3vw,2.3rem)}
+.folio-contact .folio-form-surface {background:var(--page-soft); box-shadow:none}
+
+@media(max-width:61rem) {
+ .folio-scope,.folio-enquire-grid,.folio-method,.folio-form-grid,.folio-related {column-gap:2.5rem}
+ .folio-scope dl > div {grid-template-columns:1fr; gap:.5rem}
+}
+@media(max-width:46rem) {
+ #main.folio-interior {--page-space:3.5rem}
+ .folio-page-title,.folio-cover-grid,.folio-scope,.folio-enquire-grid,.folio-method,.folio-related,.folio-form-grid,.folio-career-hero {grid-template-columns:1fr; gap:1.5rem}
+ #main.folio-interior h1 {font-size:clamp(2.75rem,9.75vw,3.8rem)}
+ :lang(ar) #main.folio-interior h1 {font-size:clamp(2.2rem,8.4vw,3.25rem)}
+ .folio-interior .folio-crumb {min-height:3.1rem; padding-block:.1rem}
+ .folio-cover-grid {gap:0}
+ .folio-cover-grid header {padding-block:1.8rem 2rem}
+ #main.folio-interior .folio-cover-grid h1 {font-size:clamp(2.7rem,9.75vw,3.65rem)}
+ :lang(ar) #main.folio-interior .folio-cover-grid h1 {font-size:clamp(2.15rem,8.2vw,3rem)}
+ #main.folio-interior .folio-cover-grid header > p:not(.folio-kicker) {margin-top:1rem}
+ .folio-cover-grid .folio-pill {margin-top:1.2rem}
+ .folio-interior .folio-service-photo {margin-inline:calc(-1 * var(--page-gutter)); min-height:0; height:clamp(12rem,47vw,23rem)}
+ .folio-service-photo figcaption {bottom:.5rem; inset-inline-end:var(--page-gutter)}
+ .folio-chapters > div {min-height:0}
+ .folio-chapters > div > span {display:none}
+ .folio-chapters > div > div {width:100%; min-width:0; justify-content:space-between; gap:.55rem}
+ .folio-chapters a {min-height:3.35rem; font-size:.86rem}
+ .folio-scope dl > div {padding:1.15rem 0}
+ .folio-directory {margin-bottom:.75rem}
+ .folio-next {display:grid; gap:.25rem}
+ .folio-page-title {padding-block:1.7rem 2.1rem}
+ .folio-about-photo img {height:clamp(13.5rem,52vw,23rem)}
+ .folio-name {grid-template-columns:1fr; gap:1.65rem}
+ .folio-name-clock {height:11rem; min-height:unset}
+ .folio-dial {width:7.1rem}
+ .folio-beliefs {grid-template-columns:1fr; gap:1.65rem}
+ .folio-network-map img {max-height:none}
+ .folio-network .folio-scope dl > div {grid-template-columns:1fr}
+ .folio-career-hero {padding-top:1.5rem}
+ .folio-career-photo img {height:clamp(13.5rem,50vw,22rem)}
+ .folio-contact-channels {grid-template-columns:1fr 1fr; gap:.7rem 1rem}
+ .folio-form-related > div {display:grid; gap:.55rem}
+}
+@media(max-width:28rem) {
+ .folio-interior .applicant-contact {grid-template-columns:1fr}
+ .folio-chapters a {font-size:.84rem}
+ .folio-form-surface {padding:1.15rem .95rem}
+ .folio-contact-channels {grid-template-columns:1fr}
+ .folio-contact-channels > div {display:flex; align-items:center; justify-content:space-between; gap:.6rem; border-bottom:1px solid #34435a}
+ .folio-contact-channels > div:last-child {border-bottom:0}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .folio-cover-grid header, .folio-page-title h1, .folio-career-hero h1 {animation:folio-title-in .65s cubic-bezier(.2,.65,.25,1) both}
+ .folio-service-photo img,.folio-about-photo img,.folio-career-photo img {animation:folio-photo-in 1.05s cubic-bezier(.18,.72,.2,1) both}
+ @keyframes folio-title-in {from{opacity:.7; transform:translateY(.55rem)} to{opacity:1; transform:translateY(0)}}
+ @keyframes folio-photo-in {from{transform:scale(1.04); clip-path:inset(0 0 3% 0)} to{transform:scale(1); clip-path:inset(0)}}
+}
+@media(prefers-reduced-motion:reduce) {
+ .folio-interior *, .folio-interior *::after {scroll-behavior:auto; transition-duration:0s}
+}

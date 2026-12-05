@@ -1,1 +1,17 @@
-:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#f7f7f7;color:#142943;display:grid;place-items:center;padding:clamp(1.5rem,6vw,5rem)}main{max-width:44rem;width:100%}main>a{display:inline-block}img{object-fit:contain;object-position:left}html[dir=rtl] img{object-position:right}.code{font-size:.9rem;letter-spacing:.15em;margin:3rem 0 1rem;color:#586775}h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.2;font-weight:600;margin:0 0 1.25rem}p{font-size:1.05rem;line-height:1.8;max-width:38rem}nav{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}nav a{display:inline-flex;align-items:center;min-height:3rem;padding:.8rem 1.2rem;background:#142943;color:white;border-radius:.4rem;text-decoration:none}nav a+a{background:#e7edf1;color:#142943}a:focus-visible{outline:3px solid #2876b7;outline-offset:5px}
+* { box-sizing: border-box; }
+:root { color-scheme: light; color: #0b1930; background: #f4f6f7; }
+body { margin: 0; min-height: 100svh; display: grid; align-items: center; }
+main { width: min(100%, 82rem); margin: auto; padding: clamp(1.5rem,7vw,7rem); }
+main > a { display: inline-block; }
+main img { width: 8.4rem; height: 3.8rem; object-fit: contain; object-position: left center; }
+[dir=rtl] main img { object-position: right center; }
+.code { margin-block: clamp(3rem,9vh,7rem) .5rem; color: #2951b6; font: 600 1.125rem/1.2 'Manrope',sans-serif; letter-spacing: .08em; }
+h1 { font-size: clamp(2.2rem,6.8vw,6.3rem); line-height: 1.13; letter-spacing: -.055em; font-weight: 540; margin: 0 0 1.2rem; }
+[dir=rtl] h1 { line-height: 1.4; letter-spacing: 0; }
+main p:not(.code) { max-width: 40rem; color: #415067; font-size: 1.0625rem; line-height: 1.85; }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; margin-block-start: 2.2rem; }
+nav a { display: inline-flex; align-items: center; min-height: 48px; padding: .7rem 1.4rem; color: white; background: #224dd7; border: 1px solid transparent; border-radius: 99px; text-decoration: none; font-weight: 600; }
+nav a + a { background: transparent; color: #13274a; border-color: #b5bece; }
+nav a:hover { background: #152e77; color: white; }
+.locale { display: inline-flex; min-height: 44px; align-items: center; margin-block-start: 1.6rem; color: #213f8d; }
+:focus-visible { outline: 3px solid #335ee9; outline-offset: 5px; }

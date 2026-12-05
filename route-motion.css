@@ -1,0 +1,23 @@
+/* Familiar navigation stays still while the destination appears beneath it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  [data-studio-header] { view-transition-name: studio-masthead; }
+  ::view-transition-group(studio-masthead) { z-index: 2; animation-duration: .22s; }
+  ::view-transition-old(studio-masthead) { animation: none; opacity: 0; }
+  ::view-transition-new(studio-masthead) { animation: none; }
+
+  ::view-transition-group(root) { animation-duration: .38s; }
+  ::view-transition-old(root) { animation: studio-depart .34s ease-out both; }
+  ::view-transition-new(root) {
+    animation: studio-arrive .38s cubic-bezier(.2,.72,.21,1) both;
+    mix-blend-mode: normal;
+  }
+  @keyframes studio-depart { to { opacity: .72; } }
+  @keyframes studio-arrive {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+@media print { [data-studio-header], .preview-footer { display: none !important; } }
