@@ -2,24 +2,6 @@
   const root = document.querySelector('#main.folio-interior');
   if (!root) return;
   const respectsMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const clock = root.querySelector('[data-folio-time]');
-  if (clock && 'Intl' in window) {
-    const format = new Intl.DateTimeFormat(document.documentElement.lang === 'ar' ? 'ar-SA' : 'en-GB', {
-      hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Riyadh'
-    });
-    const updateTime = () => { clock.textContent = format.format(new Date()); };
-    let timer;
-    const syncClock = () => {
-      window.clearInterval(timer);
-      if (!document.hidden) {
-        updateTime();
-        timer = window.setInterval(updateTime, 30000);
-      }
-    };
-    syncClock();
-    document.addEventListener('visibilitychange', syncClock);
-  }
-
   const zoom = root.querySelector('.field-map-toggle');
   if (zoom) {
     const viewport = document.getElementById(zoom.getAttribute('aria-controls'));
@@ -74,17 +56,12 @@
       reveal.unobserve(target);
       if (respectsMotion.matches) return;
       const photo = target.querySelector('img');
-      const dial = target.querySelector('.folio-dial b');
       if (photo) {
         photo.animate([{transform:'scale(1.035)'},{transform:'scale(1)'}], {
           duration:850, easing:'cubic-bezier(.22,.68,.24,1)'
         });
-      } else if (dial) {
-        dial.animate([{transform:'rotate(205deg)'},{transform:'rotate(240deg)'}], {
-          duration:700, easing:'cubic-bezier(.2,.67,.27,1)'
-        });
       }
     });
   }, {threshold:.15});
-  root.querySelectorAll('.folio-service-photo,.folio-about-photo,.folio-career-photo,.field-story').forEach(el => reveal.observe(el));
+  root.querySelectorAll('.folio-service-photo,.folio-about-photo,.folio-career-photo').forEach(el => reveal.observe(el));
 })();

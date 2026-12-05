@@ -3,7 +3,8 @@
   --page-ink:#101e35; --page-blue:#2451d5; --page-muted:#475a70;
   --page-paper:#f8fafb; --page-rule:#cbd4de; --page-soft:#eaf0f5;
   --page-gutter:var(--oc-gutter,clamp(20px,4.5vw,76px));
-  --page-space:clamp(3.75rem,7.2vw,7.1rem);
+  --page-space:clamp(3.25rem,6vw,6rem);
+  --page-column-gap:clamp(2rem,5vw,5.5rem);
   color:var(--page-ink); background:var(--page-paper); text-align:start;
 }
 .folio-interior *, .folio-interior *::before, .folio-interior *::after {box-sizing:border-box}
@@ -13,13 +14,13 @@
   width:min(calc(100% - 2 * var(--page-gutter)),var(--oc-max,1440px)); margin-inline:auto;
 }
 #main.folio-interior h1 {
-  font-size:clamp(3.25rem,6.8vw,6.8rem); line-height:1.01; font-weight:570; letter-spacing:-.06em;
+  font-size:clamp(2.65rem,5.65vw,5.6rem); line-height:1.05; font-weight:570; letter-spacing:-.06em;
 }
 #main.folio-interior h2 {
   font-size:clamp(2.1rem,3.65vw,3.8rem); font-weight:570; line-height:1.08; letter-spacing:-.045em;
 }
 #main.folio-interior :is(p,dd) {font-size:clamp(1rem,1.1vw,1.13rem); line-height:1.72; max-width:61ch}
-:lang(ar) #main.folio-interior h1 {font-size:clamp(2.5rem,5.8vw,5.8rem); letter-spacing:0; line-height:1.25}
+:lang(ar) #main.folio-interior h1 {font-size:clamp(2.25rem,4.75vw,4.75rem); letter-spacing:0; line-height:1.25}
 :lang(ar) #main.folio-interior h2 {font-size:clamp(1.7rem,3.1vw,3.1rem); letter-spacing:0; line-height:1.42}
 :lang(ar) #main.folio-interior :is(p,dd) {line-height:1.9}
 #main.folio-interior img {display:block; width:100%; max-width:100%}
@@ -33,23 +34,21 @@
 #main.folio-interior .folio-kicker, #main.folio-interior .pc-side-title {margin:0; font-size:.95rem; line-height:1.6; font-weight:650; color:var(--page-blue)}
 #main.folio-interior :is(.folio-pill,.submission-button) {
   display:inline-flex; justify-content:center; align-items:center; gap:.85rem; width:fit-content; min-height:48px;
-  padding:.7rem 1.25rem; border:1px solid transparent; border-radius:.38rem; font:inherit; font-size:.95rem;
+  padding:.65rem 1.25rem; border:1px solid transparent; border-radius:.38rem; font:inherit; font-size:.95rem;
   font-weight:650; line-height:1.5; color:white; background:var(--page-blue); text-align:center; text-decoration:none; cursor:pointer;
   transition:background-color .18s ease,color .18s ease;
 }
-#main.folio-interior .folio-pill::after {content:""; width:.57em; height:.57em; flex:none; transform:rotate(-45deg); border-inline-end:1.7px solid; border-block-end:1.7px solid}
-:lang(ar) #main.folio-interior .folio-pill::after {transform:rotate(45deg)}
 #main.folio-interior :is(.folio-pill,.submission-button):hover {background:#173da9}
 #main.folio-interior :is(.folio-inline,.brief-option) {display:inline-flex; align-items:center; min-height:44px; width:fit-content; padding:.3rem 0; color:var(--page-blue); background:transparent; border:0; border-radius:0; font:inherit; font-size:1rem; font-weight:650; line-height:1.5; text-align:start; text-decoration:underline; text-underline-offset:.3em; cursor:pointer}
 
 /* Service detail. The cropped photograph and the scope sit on opposite sides of a single spread. */
 .field-service-name {padding-block:clamp(1.1rem,2.9vw,3rem) clamp(1.65rem,3.35vw,3.5rem)}
-.field-service-name h1 {margin-block-start:.55rem!important; max-width:23ch}
+.field-service-name h1 {max-width:23ch}
+.field-service-name .folio-kicker + h1 {margin-block-start:.55rem!important}
 .field-service-stage {display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); background:var(--page-ink); color:white}
-.folio-service-photo {position:relative; min-width:0; min-height:clamp(19rem,28vw,29rem); overflow:hidden; background:var(--page-soft)}
+.folio-service-photo {position:relative; min-width:0; align-self:center; aspect-ratio:16/10; overflow:hidden; background:var(--page-soft)}
 #main.folio-interior .folio-service-photo img {position:absolute; inset:0; height:100%; object-fit:cover; object-position:50% 48%; transition:transform .7s ease}
 #main.folio-interior .folio-service-photo:has(img[src*="facade-team"]) img {object-position:50% 58%}
-#main.folio-interior .folio-service-photo figcaption {position:absolute; inset-inline-start:.75rem; inset-block-end:.75rem; color:#fff; background:#101e35d9; font-size:.73rem; line-height:1.5; padding:.25rem .5rem; border-radius:.18rem}
 .field-service-intro {display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; gap:1.8rem; padding:clamp(1.6rem,3.6vw,4rem)}
 #main.folio-interior .field-service-intro p {font-size:clamp(1.1rem,1.65vw,1.7rem); letter-spacing:-.025em; line-height:1.5; color:#fff; max-width:33ch}
 :lang(ar) #main.folio-interior .field-service-intro p {line-height:1.8; letter-spacing:0}
@@ -73,37 +72,26 @@
 .field-enquire-inner {display:grid; gap:1rem}
 #main.folio-interior .field-enquire-inner h2 {max-width:20ch}
 .field-enquire-inner .folio-pill {margin-block-start:1.3rem}
-.field-related {display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.4rem,2.9vw,3rem)}
-.folio-directory {display:grid; align-content:start; justify-items:start}
+.field-related {display:grid; gap:1.25rem; border-block-start:1px solid var(--page-rule); padding-block-start:1.5rem}
+.field-related .folio-more {border-block-start:1px solid var(--page-rule); padding-block-start:.5rem}
+.folio-directory {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; gap:.2rem 1.5rem}
+.folio-directory .pc-side-title {grid-column:1/-1}
 #main.folio-interior .folio-directory .pc-side-title {margin-block-end:.4rem}
 #main.folio-interior .folio-directory a {display:flex; min-height:44px; align-items:center; font:inherit; font-size:1rem; font-weight:550; line-height:1.5; text-decoration:none}
 #main.folio-interior .folio-directory a:is(:hover,[aria-current]) {color:var(--page-blue); text-decoration:underline; text-underline-offset:.28em}
-#main.folio-interior .folio-more > h2 {font-size:clamp(1.5rem,2.3vw,2.35rem); margin-block:.65rem}
-.folio-next {grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:1.2rem; border-block:1px solid var(--page-rule); padding-block:1.15rem; text-decoration:none}
-.folio-next span {color:var(--page-muted); font-size:.9rem}
-.folio-next strong {font-size:clamp(1rem,1.6vw,1.5rem)}
-#main.folio-interior .folio-next:hover strong {color:var(--page-blue)}
 
 /* Company, recruitment and contact. */
-.field-about-mast, .field-career-stage {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:clamp(2rem,5vw,6rem); align-items:stretch; margin-block:clamp(1.3rem,3vw,3rem) var(--page-space)}
+.field-about-mast, .field-career-stage {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:var(--page-column-gap); align-items:center; margin-block:clamp(1.3rem,3vw,3rem) var(--page-space)}
 .field-about-copy, .field-career-heading {display:flex; align-items:flex-start; flex-direction:column; justify-content:center; gap:1.35rem; min-width:0}
 #main.folio-interior :is(.field-about-copy,.field-career-heading,.field-contact-heading) > p {font-size:clamp(1.05rem,1.4vw,1.4rem); line-height:1.7; color:var(--page-muted)}
-.folio-about-photo,.folio-career-photo {overflow:hidden; min-width:0}
-#main.folio-interior :is(.folio-about-photo,.folio-career-photo) img {height:100%; aspect-ratio:1.28; object-fit:cover; object-position:50% 44%}
+.folio-about-photo,.folio-career-photo {position:relative; aspect-ratio:4/3; width:100%; overflow:hidden; min-width:0}
+#main.folio-interior :is(.folio-about-photo,.folio-career-photo) img {position:absolute; inset:0; height:100%; object-fit:cover; object-position:50% 44%}
 .field-origin {display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); background:var(--page-ink); color:white}
-.field-story {display:flex; flex-direction:column-reverse; align-items:flex-start; justify-content:space-between; gap:1.7rem; padding:clamp(1.7rem,4vw,4rem)}
-#main.folio-interior .field-story .folio-kicker {color:#b5cbff; margin-block-end:.5rem}
+.field-story {display:grid; align-content:center; padding:clamp(1.7rem,4vw,4rem)}
 #main.folio-interior .field-story h2 {margin-block-end:1rem}
-.folio-name-clock {flex:none}
-.folio-dial {display:block; width:4.8rem; aspect-ratio:1; position:relative; border:1px solid #aabbd6; border-radius:50%; background:repeating-conic-gradient(from -1deg,#8ca7d1 0deg 2deg,transparent 2deg 30deg)}
-.folio-dial::before {content:''; position:absolute; inset:7%; background:#101e35; border-radius:50%}
-.folio-dial::after {content:''; position:absolute; inset:47%; border-radius:50%; background:white}
-.folio-dial :is(i,b) {position:absolute; width:2px; left:calc(50% - 1px); bottom:50%; height:35%; background:#c4d3f2; transform-origin:center bottom}
-.folio-dial b {height:26%; width:3px; left:calc(50% - 1.5px); transform:rotate(240deg); background:white}
 .folio-beliefs {display:grid; align-content:center; gap:1.75rem; padding:clamp(1.7rem,4vw,4rem); background:#e8eef4; color:var(--page-ink)}
 #main.folio-interior .folio-beliefs dd {margin-block-start:.45rem}
-.field-method, .field-application {display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(2rem,7vw,7rem); padding-block:var(--page-space)}
-.field-method h2 {margin-block-start:.65rem!important}
+.field-method, .field-application {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:var(--page-column-gap); padding-block:var(--page-space)}
 .field-method p + p {margin-block-start:1rem!important}
 .field-method .folio-pill {margin-block-start:1.5rem}
 .field-network-title {display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr); align-items:end; gap:clamp(1.5rem,5vw,5.5rem); padding-block:clamp(1rem,3vw,3rem) clamp(2rem,4vw,4rem)}
@@ -122,23 +110,19 @@
 .folio-network > .folio-enquire {background:#e5edf8}
 .field-network-enquiry .folio-pill {margin-block-start:1.2rem}
 .field-career-stage {margin-block-end:0}
-.field-career-heading .folio-kicker {display:none}
-#main.folio-interior .folio-career-photo img {aspect-ratio:1.75; object-position:50% 46%}
+#main.folio-interior .folio-career-photo img {object-position:50% 46%}
 .field-application > header {border-block-start:1px solid var(--page-rule); padding-block-start:1.45rem}
 .field-application header h2 {margin-block-end:.9rem!important}
-.field-application header p {color:var(--page-muted)}
 .field-contact-desk {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.93fr); column-gap:clamp(2.1rem,7vw,7.4rem); align-items:start; padding-block:clamp(1.3rem,3.5vw,3.6rem) var(--page-space)}
 #main.folio-interior .field-contact-heading h1 {font-size:clamp(3rem,5.4vw,5.55rem); max-width:15ch; margin-block-end:1.4rem}
 :lang(ar) #main.folio-interior .field-contact-heading h1 {font-size:clamp(2.35rem,4.2vw,4.5rem); max-width:17ch}
-#main.folio-interior .field-contact-heading .folio-pill {margin-block-start:1.1rem}
+#main.folio-interior .field-contact-heading .folio-pill {display:none}
 .folio-contact-channels {display:grid; margin-block-start:clamp(1.8rem,4vw,4rem); border-block-end:1px solid var(--page-rule)}
 .folio-contact-channels > div {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.25rem 1rem; min-height:3.25rem; padding-block:.25rem; border-block-start:1px solid var(--page-rule)}
 .folio-contact-channels > div > span:first-child {font-size:.92rem; color:var(--page-muted)}
 .folio-contact-channels a {display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.22em; font-weight:600}
-.folio-time {font-variant-numeric:tabular-nums; font-weight:650}
 .field-contact-form, .field-application .folio-form-surface {background:white; border:1px solid var(--page-rule); padding:clamp(1.25rem,2.8vw,2.85rem)}
 #main.folio-interior .field-contact-form h2 {font-size:clamp(1.7rem,2.65vw,2.65rem); margin-block-end:.65rem}
-.field-contact-form header p {color:var(--page-muted)}
 .field-contact-form .folio-form-surface {margin-block-start:1.2rem}
 .folio-form-related {background:#e8eef4}
 .folio-form-related > div {display:flex; gap:1.5rem; align-items:center; justify-content:space-between; padding-block:clamp(1.8rem,4.25vw,4.25rem)}
@@ -174,29 +158,25 @@
   .field-rail-links {gap:.4rem; padding-block-end:.65rem; border-block-end:1px solid var(--page-rule)}
   .field-rail-links > div {display:flex; flex-wrap:wrap; column-gap:.9rem}
   #main.folio-interior .field-rail-links a {margin:0; padding-inline:.25rem; font-size:.92rem}
-  .field-service-stage {grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
-  .folio-service-photo {min-height:17.2rem}
+  .field-service-stage {grid-template-columns:1fr}
+  .folio-service-photo {width:100%}
   .field-service-intro {padding:1.3rem; gap:1.3rem}
   #main.folio-interior .field-service-intro p {font-size:1rem}
   .field-contact-desk,.field-application,.field-about-mast,.field-career-stage,.field-network-title,.field-method,.field-network-enquiry {grid-template-columns:1fr}
   .field-contact-desk {row-gap:2.35rem}
+  #main.folio-interior .field-contact-heading .folio-pill {display:inline-flex; margin-block-start:1.1rem}
   .field-application {gap:1.6rem}
   .field-origin {grid-template-columns:1fr}
-  .field-story {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:.95rem}
-  .folio-dial {width:3.65rem}
-  #main.folio-interior :is(.folio-about-photo,.folio-career-photo) img {aspect-ratio:1.8}
+  .folio-about-photo,.folio-career-photo {aspect-ratio:16/10}
   .field-method {gap:1.25rem}
   .field-network-title {gap:1rem}
   .field-network-enquiry {gap:1rem}
 }
 @media(max-width:520px) {
-  .field-service-stage {grid-template-columns:1fr}
-  .folio-service-photo {min-height:0; aspect-ratio:1.73}
   .field-service-intro {padding:1.3rem; gap:1rem}
   .field-scope dl > div {grid-template-columns:1fr; row-gap:.4rem}
   .field-markets dl {display:block}
-  .field-related {grid-template-columns:1fr; gap:1.75rem}
-  .field-story {display:flex; align-items:flex-start; flex-direction:column-reverse}
+  .folio-directory {grid-template-columns:1fr}
   .field-map-tools {align-items:flex-start}
   .field-map-tools > span {align-self:center}
   .folio-form-related > div {align-items:flex-start; flex-direction:column; gap:.3rem}

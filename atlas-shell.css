@@ -25,6 +25,10 @@ html[data-cms-slug] .site-head.oc-header {
   display: flex; align-items: center;
 }
 .oc-bar { min-height: var(--oc-bar); justify-content: space-between; gap: clamp(18px, 2.5vw, 40px); }
+@media (min-width: 1120px) {
+  .oc-header > .oc-bar { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .oc-header .oc-bar-actions { justify-self: end; }
+}
 .oc-lockup { flex: none; width: max-content; min-height: 44px; }
 .oc-lockup img {
   display: block; width: 119px; height: 65px; object-fit: contain;
@@ -132,6 +136,7 @@ html.oc-modal-open { overflow: hidden; }
 }
 .oc-panel-meta { padding-block: .38rem max(.45rem,env(safe-area-inset-bottom)); justify-content: space-between; gap: 1rem; }
 .oc-panel-meta a { color: #fff; }
+.oc-header :is(a, summary):focus-visible, .oc-footer a:focus-visible { outline: 3px solid #5983dd; outline-offset: 3px; }
 .oc-dialog:focus-visible { outline: 0; }
 .oc-dialog :focus-visible { outline: 3px solid #6492ed; outline-offset: 3px; }
 @keyframes oc-drawer-enter { from { opacity: .12; } to { opacity: 1; } }
@@ -171,20 +176,13 @@ html[data-cms-slug] .oc-footer .oc-mail:is(:hover,:focus-visible), html[data-cms
 .oc-foot-column nav { display: grid; justify-items: start; align-items: start; gap: 0; }
 .oc-foot-column nav a { color: var(--oc-ink); }
 html[data-cms-slug] .oc-footer-base a:is(:hover,:focus-visible,[aria-current]) { color: var(--oc-blue); }
-.oc-footer-meta { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: .4rem 2rem; padding-block: .6rem; border-top: 1px solid var(--oc-line); }
+.oc-footer-meta { padding-block: .6rem; border-top: 1px solid var(--oc-line); }
 html[data-cms-slug] .oc-footer .oc-fine {
   width: 100%; display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-start;
   gap: 6px 22px; padding: 0; margin: 0; border: 0; color: #495b72; font-size: .82rem;
 }
-html[data-cms-slug] .oc-fine span { flex-basis: auto; margin: 0; }
-html[data-cms-slug] .oc-fine a, .oc-credits summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--oc-ink); }
-.oc-credits { max-width: 46ch; color: #495b72; font-size: .825rem; line-height: 1.55; }
-.oc-credits summary { display: list-item; min-height: 44px; padding-block: .7rem; cursor: pointer; width: fit-content; margin-inline-start: auto; }
-html[data-cms-slug] .oc-credits p { margin-block: .4rem 1rem; font-size: .88rem; line-height: 1.65; }
-html[data-cms-slug] .oc-footer .preview-footer {
-  width: min(calc(100% - 2 * var(--oc-gutter)),var(--oc-max)); margin: 0 auto;
-  padding: .4rem 0 1.1rem; color: #4f6076; border: 0; font-size: .82rem; line-height: 1.6;
-}
+html[data-cms-slug] .oc-fine span { margin-inline-end: auto; }
+html[data-cms-slug] .oc-fine a { display: inline-flex; align-items: center; min-height: 44px; color: var(--oc-ink); }
 
 @media (max-width: 1119px) {
   .oc-quick a:nth-child(n+4) { display: none; }
@@ -211,7 +209,9 @@ html[data-cms-slug] .oc-footer .preview-footer {
 }
 @media (max-width: 600px) {
   .oc-bar .oc-bar-actions.mast-actions { gap: 4px; }
-  .oc-bar .oc-contact-pill { display: none; }
+  .oc-bar .oc-contact-pill { padding-inline: .75rem; }
+  .oc-header .oc-trigger > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .oc-header .oc-trigger { padding: 0; }
   .oc-trigger,.oc-dismiss { padding-inline: .72rem; }
   .oc-contact-block { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
   .oc-footer .oc-mail { font-size: clamp(1.9rem,8.2vw,3.1rem); }
@@ -220,8 +220,6 @@ html[data-cms-slug] .oc-footer .preview-footer {
   .oc-footer-brand { grid-column: 1/-1; flex-direction: row; align-items: center; gap: 16px; padding-block-end: 18px; border-bottom: 1px solid var(--oc-line); }
   .oc-footer-brand .oc-lockup img { width: 101px; height: 56px; }
   .oc-base-place { font-size: .83rem; }
-  .oc-footer-meta { grid-template-columns: 1fr; gap: 0; }
-  .oc-credits summary { margin-inline: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .oc-dialog[open], .oc-dialog[data-closing], .oc-dialog[open]:not([data-closing]) :is(.oc-primary,.oc-directory) { animation: none; }
