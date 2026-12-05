@@ -1,0 +1,27 @@
+/* Only the selected work photograph travels between documents. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  :root { view-transition-name: none; }
+  .cover-in-transit { view-transition-name: selected-work; }
+
+  ::view-transition-group(selected-work) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(.24,.72,.21,1);
+  }
+
+  ::view-transition-image-pair(selected-work) {
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  ::view-transition-old(selected-work),
+  ::view-transition-new(selected-work) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  ::view-transition-old(selected-work):only-child,
+  ::view-transition-new(selected-work):only-child { animation: none; }
+}
