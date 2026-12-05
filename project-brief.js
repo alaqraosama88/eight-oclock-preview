@@ -7,24 +7,24 @@
 
   const ar = document.documentElement.lang === 'ar';
   const text = ar ? {
-    eyebrow: 'ملخص الطلب', title: 'نحدّد احتياج موقعك', intro: 'اختر الخدمة وعرّفنا بطبيعة موقعك. راجع الملخص قبل إضافته إلى استفسارك.',
-    service: 'الخدمة', context: 'الموقع', choose: 'ما الذي يحتاجه موقعك؟', chooseHint: 'اختر الخدمة الأقرب إلى احتياجك. يمكنك توضيح التفاصيل في الخطوة التالية.',
-    siteTitle: 'عرّفنا بطبيعة موقعك', siteHint: 'اختر نوع الموقع، وأضف أي تفاصيل تساعدنا على فهم طلبك.',
-    emptyService: 'اختر الخدمة للبدء', emptySector: 'لم يُحدّد بعد', sector: 'نوع الموقع', notes: 'تفاصيل إضافية', optional: 'تفاصيل الموقع — اختياري',
+    title: 'ملخص الطلب', intro: 'أضف تفاصيل الموقع إلى استفسارك.',
+    service: 'الخدمة', context: 'الموقع', choose: 'ما الذي يحتاجه موقعك؟',
+    siteTitle: 'عرّفنا بطبيعة موقعك',
+    emptyService: 'اختر الخدمة للبدء', emptySector: '—', sector: 'نوع الموقع', notes: 'تفاصيل إضافية', optional: 'تفاصيل الموقع — اختياري',
     placeholder: 'مثل المدينة، حجم الفريق، أو نوع الأعمال المطلوبة', noteHint: 'حتى 400 حرف.',
     next: 'متابعة', continue: 'إضافة الملخص إلى الاستفسار', back: 'تعديل الخدمة', close: 'إغلاق', closeLabel: 'إغلاق ملخص الطلب',
-    privacy: 'هذه معاينة تفاعلية فقط. لن تُرسل البيانات أو تُحفظ في هذه النسخة.', summary: 'ملخص احتياجك', noNotes: 'يمكنك إضافة التفاصيل في الاستفسار',
+    privacy: 'هذه معاينة تفاعلية فقط. لن تُرسل البيانات أو تُحفظ في هذه النسخة.', summary: 'تفاصيل الطلب',
     edited: 'سبق أن عدّلت الملخص داخل رسالة الاستفسار. راجع رسالتك أو احذف الملخص السابق قبل إضافة ملخص جديد، حتى نحافظ على تعديلاتك.',
     tooLong: 'لا توجد مساحة كافية لإضافة الملخص إلى رسالتك الحالية. اختصر التفاصيل أو راجع رسالتك، ثم حاول مجددًا.',
     reviewMessage: 'مراجعة رسالتي', fieldService: 'الخدمة المطلوبة', fieldSector: 'نوع الموقع', fieldNotes: 'تفاصيل الموقع', ready: 'الملخص جاهز للمراجعة في نموذج الاستفسار.'
   } : {
-    eyebrow: 'Project brief', title: 'Define your site requirements', intro: 'Choose a service and tell us about your site. Review your brief before adding it to your enquiry.',
-    service: 'Service', context: 'Site context', choose: 'What does your site need?', chooseHint: 'Choose the service closest to your requirements. You can add more detail in the next step.',
-    siteTitle: 'Tell us about your site', siteHint: 'Choose the setting and add anything that will help us understand your requirements.',
-    emptyService: 'Choose a service to begin', emptySector: 'Not selected yet', sector: 'Site type', notes: 'Additional details', optional: 'Site details — optional',
+    title: 'Project brief', intro: 'Add your site details to the enquiry.',
+    service: 'Service', context: 'Site context', choose: 'What does your site need?',
+    siteTitle: 'Tell us about your site',
+    emptyService: 'Choose a service to begin', emptySector: '—', sector: 'Site type', notes: 'Additional details', optional: 'Site details — optional',
     placeholder: 'For example: city, team size or the type of work required', noteHint: 'Up to 400 characters.',
     next: 'Continue', continue: 'Add brief to enquiry', back: 'Edit service', close: 'Close', closeLabel: 'Close project brief',
-    privacy: 'This is an interactive preview. Data is not sent or saved in this version.', summary: 'Your requirements', noNotes: 'You can add more detail in your enquiry',
+    privacy: 'This is an interactive preview. Data is not sent or saved in this version.', summary: 'Your requirements',
     edited: 'Your earlier brief has been edited in the enquiry message. Review your message or remove the earlier brief before adding a new one, so your edits are preserved.',
     tooLong: 'There is not enough room to add this brief to your current message. Shorten the details or review your message, then try again.',
     reviewMessage: 'Review my message', fieldService: 'Requested service', fieldSector: 'Site type', fieldNotes: 'Site details', ready: 'Your brief is ready to review in the enquiry form.'
@@ -81,7 +81,6 @@
   dialog.setAttribute('aria-describedby', 'project-brief-intro');
   const layout = element('div', 'brief-layout');
   const aside = element('aside', 'brief-aside');
-  aside.append(element('p', 'brief-eyebrow', text.eyebrow));
   const title = element('h2', '', text.title);
   title.id = 'project-brief-title';
   const intro = element('p', 'brief-intro', text.intro);
@@ -91,8 +90,9 @@
   summary.setAttribute('aria-label', text.summary);
   const summaryService = element('dd', '', text.emptyService);
   const summarySector = element('dd', '', text.emptySector);
-  const summaryNotes = element('dd', 'brief-summary-notes', text.noNotes);
-  summary.append(definition(text.service, summaryService), definition(text.sector, summarySector), definition(text.notes, summaryNotes));
+  const summaryNotes = element('dd', 'brief-summary-notes');
+  const notesEntry = definition(text.notes, summaryNotes);
+  summary.append(definition(text.service, summaryService), definition(text.sector, summarySector), notesEntry);
   aside.append(summary, element('p', 'brief-privacy', text.privacy));
 
   const main = element('div', 'brief-main');
@@ -110,7 +110,7 @@
   const servicePanel = element('section', 'brief-panel');
   const serviceTitle = element('h3', '', text.choose);
   serviceTitle.tabIndex = -1;
-  servicePanel.append(serviceTitle, element('p', 'brief-help', text.chooseHint));
+  servicePanel.append(serviceTitle);
   const serviceChoices = element('fieldset', 'brief-options');
   const serviceLegend = element('legend', 'brief-visually-hidden', text.service);
   serviceChoices.append(serviceLegend);
@@ -134,7 +134,7 @@
   const sitePanel = element('section', 'brief-panel');
   const siteTitle = element('h3', '', text.siteTitle);
   siteTitle.tabIndex = -1;
-  sitePanel.append(siteTitle, element('p', 'brief-help', text.siteHint));
+  sitePanel.append(siteTitle);
   const sectorChoices = element('fieldset', 'brief-sectors');
   sectorChoices.append(element('legend', '', text.sector));
   for (const [value,label] of sectors) {
@@ -187,7 +187,8 @@
   function updateSummary() {
     summaryService.textContent = serviceNames.get(state.service) || text.emptyService;
     summarySector.textContent = sectorNames.get(state.sector) || text.emptySector;
-    summaryNotes.textContent = state.notes.trim() || text.noNotes;
+    summaryNotes.textContent = state.notes.trim();
+    notesEntry.hidden = !summaryNotes.textContent;
     contextStep.disabled = !state.service;
     next.disabled = !state.service || (state.step === 1 && !state.sector);
   }
@@ -230,14 +231,14 @@
   }
   function applyBrief() {
     if (!state.service || !state.sector) return;
-    const lines = [text.eyebrow, text.fieldService + ': ' + serviceNames.get(state.service), text.fieldSector + ': ' + sectorNames.get(state.sector)];
+    const lines = [text.title, text.fieldService + ': ' + serviceNames.get(state.service), text.fieldSector + ': ' + sectorNames.get(state.sector)];
     if (state.notes.trim()) lines.push(text.fieldNotes + ': ' + state.notes.trim());
     const brief = lines.join('\n');
     const current = messageField.value;
     let merged;
     if (generatedBrief && current.includes(generatedBrief)) {
       merged = current.replace(generatedBrief, () => brief);
-    } else if (generatedBrief && current.includes(text.eyebrow + '\n')) {
+    } else if (generatedBrief && current.includes(text.title + '\n')) {
       // Never replace a generated block after the visitor edits it themselves.
       error.textContent = text.edited;
       error.hidden = reviewMessage.hidden = false;
