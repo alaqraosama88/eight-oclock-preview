@@ -1,0 +1,81 @@
+@layer site-layout {
+.submission-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.submission-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.submission-form :is(input:not([type=checkbox]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #d1dbe8;
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: var(--ink);
+  font-size: 16px;
+}
+.submission-form input[type=email]:placeholder-shown { text-align: start; }
+.submission-form input[type=file] { padding: 9px; font-size: 14px; }
+.submission-form input::file-selector-button {
+  padding: 6px 12px;
+  margin-inline-end: 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #eaf0f6;
+  color: #163454;
+  font: inherit;
+  cursor: pointer;
+}
+.application-form { margin-block-start: 23px; }
+.sp .cv-hint { color: #506077; margin-block-start: -11px; font-size: 14px; }
+.applicant-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.application-form .application-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  color: #42556b;
+  line-height: 1.65;
+}
+.application-consent input { accent-color: var(--ink); margin: 4px 0 0; width: 16px; height: 16px; flex: none; }
+.submission-button {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: 14px;
+  min-height: 45px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+}
+.submission-button:hover { background: #214cba; }
+.submission-button:disabled { cursor: progress; opacity: .72; }
+.submission-form .submission-result:not(:empty) {
+  display: block;
+  border-inline-start: 3px solid #247268;
+  padding: 9px 12px;
+  background: #e8f3ee;
+  color: #174a42;
+  font-size: 15px;
+  font-weight: 500;
+}
+.submission-form .submission-result[data-state=error] {
+  border-color: #a33637;
+  color: #782b2a;
+  background: #f8ecea;
+}
+@media(max-width: 640px) { .applicant-contact { grid-template-columns: 1fr; } }
+
+.submission-form :is(input:not([type=checkbox]),select,textarea):focus{border-color:var(--blue);background:#fff}
+.submission-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%233c506c' stroke-width='1.5' d='m4 6 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-inline-end:42px!important}.submission-form:lang(ar) select{background-position:left 14px center}
+
+}

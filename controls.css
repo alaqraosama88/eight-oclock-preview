@@ -1,0 +1,279 @@
+/* Public interaction system. Loaded after page layouts; never applied to staff UI. */
+html[data-cms-slug] {
+  --control-height: 3.25rem;
+  --control-radius: .625rem;
+  --control-text: 1rem;
+  --control-primary: #234db5;
+  --control-hover: #183d99;
+  --control-ink: #0b1730;
+  --control-border: #c7d2e1;
+  --control-focus: #6a92ef;
+}
+html[data-cms-slug]:lang(ar) { --control-text: 1rem; }
+
+/* A single geometry for every primary action. */
+html[data-cms-slug] :where(
+  .primary-link, .mast-contact, .pf-button, .pc-action, .pc-start > a,
+  .sp-action, .submission-button, .brief-primary,
+  .portfolio-pages .portfolio-cta > a, .service-nav__contact,
+  .li-buttons > a:first-child
+) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: .625rem;
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--control-height);
+  padding: .8125rem 1.5rem;
+  border: 1px solid var(--control-primary);
+  border-radius: var(--control-radius);
+  background: var(--control-primary);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: var(--control-text);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  white-space: normal;
+  cursor: pointer;
+  transform: none;
+  box-shadow: none;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+html[data-cms-slug] :where(
+  .primary-link, .mast-contact, .pf-button, .pc-action, .pc-start > a,
+  .sp-action, .submission-button, .brief-primary,
+  .portfolio-pages .portfolio-cta > a, .service-nav__contact,
+  .li-buttons > a:first-child
+):hover {
+  background: var(--control-hover);
+  border-color: var(--control-hover);
+  color: #fff;
+  text-decoration: none;
+  transform: none;
+}
+html[data-cms-slug] :where(
+  .primary-link, .mast-contact, .pf-button, .pc-action, .pc-start > a,
+  .sp-action, .submission-button, .brief-primary,
+  .portfolio-pages .portfolio-cta > a, .service-nav__contact,
+  .li-buttons > a:first-child
+):active { background: #102b70; border-color: #102b70; }
+
+/* Reverse buttons retain their contrast in navy and blue sections. */
+html[data-cms-slug] :where(
+  .light-link, .pf-cta .pf-button, .portfolio-pages .portfolio-cta > a,
+  .sp-about-article .sp-action
+) { background: #fff; border-color: #fff; color: var(--control-ink); }
+html[data-cms-slug] :where(
+  .light-link, .pf-cta .pf-button, .portfolio-pages .portfolio-cta > a,
+  .sp-about-article .sp-action
+):hover { background: #edf3ff; border-color: #edf3ff; color: var(--control-ink); }
+html[data-cms-slug] :where(
+  .light-link, .pf-cta .pf-button, .portfolio-pages .portfolio-cta > a,
+  .sp-about-article .sp-action
+):active { background: #dce7fc; border-color: #dce7fc; color: var(--control-ink); }
+
+/* The header uses the same construction in a compact size. */
+html[data-cms-slug] .site-head .mast-contact {
+  min-height: 2.875rem;
+  padding: .6875rem 1.25rem;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+html[data-cms-slug] :where(.language,.menu-toggle,.service-nav__toggle) {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  flex-shrink: 0;
+}
+html[data-cms-slug] .language { font-size: .875rem; font-weight: 600; }
+html[data-cms-slug] .menu-toggle { border-radius: .625rem; }
+html[data-cms-slug] .service-nav__toggle { border-radius: .5rem; }
+
+/* Quiet actions are still comfortably clickable and use one underline treatment. */
+html[data-cms-slug] :where(
+  .text-link, .inline-link, .pf-explore, .pf-service-link, .pc-related > a,
+  .brief-option, .brief-close, .brief-back, .brief-review-message,
+  .li-buttons > a:not(:first-child), .li-updates a
+) {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding-block: .625rem;
+  padding-inline: 0;
+  border: 0;
+  border-radius: .125rem;
+  background: transparent;
+  color: var(--control-primary);
+  font-family: var(--sans);
+  font-size: var(--control-text);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-color: #9db2dd;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .3125rem;
+  transform: none;
+  transition: color .16s ease, text-decoration-color .16s ease;
+}
+html[data-cms-slug] :where(
+  .text-link, .inline-link, .pf-explore, .pf-service-link, .pc-related > a,
+  .brief-option, .brief-close, .brief-back, .brief-review-message,
+  .li-buttons > a:not(:first-child), .li-updates a
+):hover { color: #112b67; text-decoration-color: currentColor; }
+html[data-cms-slug] .card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: .625rem;
+  color: var(--control-primary);
+  font-size: var(--control-text);
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-color: #9db2dd;
+  text-underline-offset: .3125rem;
+}
+
+html[data-cms-slug] .portfolio-pages .section-links { gap: .5rem; }
+html[data-cms-slug] .portfolio-pages .section-links a {
+  min-height: 2.75rem;
+  padding: .625rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+html[data-cms-slug] .portfolio-pages .section-links a:not([aria-current]) { border-color: #dce4ee; }
+
+/* Form controls have the same text scale, touch height and focus treatment. */
+html[data-cms-slug] .submission-form label {
+  font-size: .9375rem;
+  font-weight: 500;
+  line-height: 1.6;
+  gap: .5rem;
+}
+html[data-cms-slug] .submission-form :where(input:not([type=checkbox]):not([type=radio]),select,textarea),
+html[data-cms-slug] .brief-notes {
+  box-sizing: border-box;
+  min-height: var(--control-height);
+  max-width: 100%;
+  padding: .8125rem 1rem;
+  border: 1px solid var(--control-border);
+  border-radius: .5rem;
+  background-color: #fff;
+  color: var(--control-ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  box-shadow: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+html[data-cms-slug] .submission-form textarea,
+html[data-cms-slug] .brief-notes { min-height: 9rem; resize: vertical; }
+html[data-cms-slug] .submission-form :where(input:not([type=checkbox]):not([type=radio]),select,textarea):focus,
+html[data-cms-slug] .brief-notes:focus {
+  background-color: #fff;
+  border-color: var(--control-primary);
+  outline: 0;
+  box-shadow: 0 0 0 3px #234db51a;
+}
+/* Set the chevron again for :focus: older field rules use a background shorthand. */
+html[data-cms-slug] .submission-form select,
+html[data-cms-slug] .submission-form select:focus {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath fill='none' stroke='%233d5274' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m5 7 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+  background-position: right 16px center;
+  padding-inline-end: 2.875rem;
+}
+html[data-cms-slug]:lang(ar) .submission-form select,
+html[data-cms-slug]:lang(ar) .submission-form select:focus { background-position: left 16px center; }
+html[data-cms-slug] .submission-form input[type=file] {
+  padding: .5rem;
+  font-size: .875rem;
+  line-height: 2;
+}
+html[data-cms-slug] .submission-form input::file-selector-button {
+  min-height: 2.25rem;
+  padding: .4375rem .875rem;
+  margin-inline-end: .75rem;
+  border: 1px solid #cbd7eb;
+  border-radius: .375rem;
+  background: #edf3ff;
+  color: #173d8e;
+  font: 600 .875rem/1.5 var(--sans);
+}
+html[data-cms-slug] .submission-form .application-consent {
+  font-size: .9375rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+html[data-cms-slug] .submission-form :where(input[type=checkbox],input[type=radio]) {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  accent-color: var(--control-primary);
+}
+html[data-cms-slug] :where(.submission-button,.brief-primary):disabled {
+  background: #e2e8f1;
+  border-color: #e2e8f1;
+  color: #64748b;
+  opacity: 1;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+html[data-cms-slug] :where(a,button,summary):focus-visible {
+  outline: 3px solid var(--control-focus);
+  outline-offset: 4px;
+}
+
+@media(max-width:580px) {
+  html[data-cms-slug] { --control-height: 3.125rem; }
+  html[data-cms-slug] :where(
+    main .primary-link, main .pf-button, main .pc-action, main .pc-start > a,
+    main .sp-action, main .submission-button,
+    .portfolio-pages .portfolio-cta > a, .brief-primary,
+    .li-buttons > a:first-child
+  ) {
+    width: 100%;
+    min-height: var(--control-height);
+    justify-self: stretch;
+    padding-block: .75rem;
+    padding-inline: 1.25rem;
+  }
+  html[data-cms-slug] .site-head .mast-contact { display: none; }
+  html[data-cms-slug] .li-buttons { align-items: flex-start; gap: .375rem 1.25rem; }
+  html[data-cms-slug] .li-buttons > a:first-child { width: 100%; }
+  html[data-cms-slug] .brief-option { margin-top: .75rem; }
+  html[data-cms-slug] .portfolio-pages .section-links {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  html[data-cms-slug] .portfolio-pages .section-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    width: 100%;
+    text-align: center;
+    padding-inline: .75rem;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-cms-slug] :where(a,button,input,select,textarea) { transition: none; }
+}

@@ -1,0 +1,140 @@
+/* Shared public type hierarchy. Page CSS owns layout; this file owns type scale. */
+html[data-cms-slug] {
+  --text-body: 1.0625rem;
+  --text-label: .875rem;
+  --text-home: clamp(2.5rem, 5.35vw, 4.5rem);
+  --text-page: clamp(2.25rem, 4.2vw, 3.5rem);
+  --text-section: clamp(1.875rem, 3vw, 2.5rem);
+  --text-card: 1.5rem;
+  --heading-leading: 1.16;
+  --body-leading: 1.7;
+  --heading-tracking: -.03em;
+  --heading-weight: 550;
+}
+html[data-cms-slug]:lang(ar) {
+  --text-home: clamp(2.125rem, 4.2vw, 3.5rem);
+  --text-page: clamp(2rem, 3.3vw, 2.75rem);
+  --text-section: clamp(1.75rem, 2.55vw, 2.125rem);
+  --text-card: 1.375rem;
+  --heading-leading: 1.4;
+  --body-leading: 1.85;
+  --heading-tracking: 0;
+  --heading-weight: 500;
+}
+html[data-cms-slug] body {
+  font-size: var(--text-body);
+  line-height: var(--body-leading);
+  -webkit-font-smoothing: antialiased;
+}
+html[data-cms-slug] main :is(h1,h2,h3,h4),
+html[data-cms-slug] .brief-dialog :is(h2,h3) {
+  font-family: var(--sans);
+  font-weight: var(--heading-weight);
+  line-height: var(--heading-leading);
+  letter-spacing: var(--heading-tracking);
+  text-wrap: balance;
+}
+html[data-cms-slug] main h1 { font-size: var(--text-page); }
+html[data-cms-slug] .home-intro h1 { font-size: var(--text-home); }
+html[data-cms-slug] main h2 { font-size: var(--text-section); }
+html[data-cms-slug] main h3 { font-size: var(--text-card); }
+html[data-cms-slug] main h4 { font-size: 1.125rem; }
+html[data-cms-slug] main :is(p,dd,li) {
+  font-size: var(--text-body);
+  line-height: var(--body-leading);
+  letter-spacing: 0;
+}
+html[data-cms-slug] main :is(
+  .eyeline,.feature-kicker,.pf-kicker,.pc-eyebrow,.pc-side-title,
+  .about-name__label,.story-copy > p,.reference-note,.proof-bottom > p
+) {
+  font-size: var(--text-label);
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+html[data-cms-slug] :is(.eyeline,.feature-kicker,.pf-kicker,.pc-eyebrow) { font-weight: 500; }
+html[data-cms-slug] main :is(
+  .contact-careers h2,.contact-form-panel h2,.pc-related h2,.pc-start h2,
+  .text-reference h2,.reference.context h2,.pf-rolelist h3,.pf-steps h3
+) { font-size: var(--text-card); }
+html[data-cms-slug] :is(.brief-aside h2,.brief-panel h3) {
+  font-size: var(--text-card);
+  line-height: var(--heading-leading);
+  letter-spacing: var(--heading-tracking);
+}
+html[data-cms-slug] :is(.pc-row dt,.about-name dt,.sp-map-grid dt) {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-weight: 550;
+}
+html[data-cms-slug] .proof-top > p {
+  font-size: 1.375rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+html[data-cms-slug] :is(.proof-top dd,.pf-metrics dt) {
+  font-family: var(--latin);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+html[data-cms-slug] :is(.proof-top dt,.pf-metrics dd,.sector) {
+  font-size: var(--text-label);
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+html[data-cms-slug] .service-card p { font-size: 1rem; }
+html[data-cms-slug] :is(.advisory-links a,.company-related a) {
+  font-size: 1rem;
+  line-height: 1.6;
+  min-height: 2.75rem;
+}
+html[data-cms-slug] :is(.footer-column a,.site-foot p) {
+  font-size: .875rem;
+  line-height: 1.8;
+}
+html[data-cms-slug] .service-nav__heading h2 {
+  font-size: var(--text-card);
+  font-weight: var(--heading-weight);
+  line-height: var(--heading-leading);
+  letter-spacing: var(--heading-tracking);
+}
+html[data-cms-slug] .footer-column a { min-height: 2.75rem; }
+
+/* Consistent vertical rhythm, without changing the established page grid. */
+html[data-cms-slug] .home-intro { padding-block: 4rem 3.5rem; }
+html[data-cms-slug] :is(.home-services,.home-portfolio,.home-company,.home-advisory) { padding-block: 5rem; }
+html[data-cms-slug] .home-contact { padding-block: 4rem; }
+html[data-cms-slug] .home-contact h2 { margin-block: 1.25rem 2rem; }
+html[data-cms-slug] .home-contact .primary-link { bottom: .25rem; }
+html[data-cms-slug] .intro-title .eyeline { margin-bottom: 1.25rem; }
+html[data-cms-slug] :is(.section-intro,.section-heading) { margin-bottom: 2.25rem; }
+html[data-cms-slug] .story-copy h3 { margin-bottom: 1rem; }
+
+@media (max-width: 800px) {
+  html[data-cms-slug] { --text-body: 1rem; }
+  html[data-cms-slug] .home-intro { padding-block: 2.5rem; }
+  html[data-cms-slug] :is(.home-services,.home-portfolio,.home-company,.home-advisory,.home-contact) { padding-block: 3.5rem; }
+}
+@media (max-width: 580px) {
+  html[data-cms-slug] {
+    --text-home: 2.5rem;
+    --text-page: 2.25rem;
+    --text-section: 1.875rem;
+    --text-card: 1.375rem;
+  }
+  html[data-cms-slug]:lang(ar) {
+    --text-home: 2.125rem;
+    --text-page: 2rem;
+    --text-section: 1.75rem;
+    --text-card: 1.25rem;
+  }
+  html[data-cms-slug] .home-intro { padding-block: 2rem 2.25rem; gap: 1.5rem; }
+  html[data-cms-slug] .scene-lede { margin-bottom: 1.5rem; }
+  html[data-cms-slug] .proof-top > p { font-size: 1.25rem; }
+  html[data-cms-slug] :is(.proof-top dd,.pf-metrics dt) { font-size: clamp(1.375rem,6.6vw,1.9375rem); white-space: nowrap; }
+  html[data-cms-slug] :is(.section-intro,.section-heading) { margin-bottom: 1.75rem; }
+  html[data-cms-slug] .home-contact h2 { margin-block: 1rem 1.75rem; }
+}

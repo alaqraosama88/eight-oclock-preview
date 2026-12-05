@@ -1,0 +1,117 @@
+@layer site-layout {
+.brand-intro { display: none; }
+
+.show-brand-intro .brand-intro {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 17% 0%, rgb(55 83 133 / .07), transparent 60%),
+    radial-gradient(ellipse at 88% 98%, rgb(86 132 101 / .07), transparent 52%),
+    #f6f6f6;
+}
+
+.brand-intro__lockup {
+  position: relative;
+  width: clamp(250px, 35vw, 498px);
+  max-width: 82vw;
+  aspect-ratio: 1536 / 842;
+  mix-blend-mode: darken;
+  perspective: 850px;
+}
+
+.brand-intro__lockup img {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  max-width: none;
+  pointer-events: none;
+}
+
+.brand-intro__final { inset: 0; width: 100%; height: 100%; z-index: 2; }
+.brand-intro__part { transform-origin: 50% 50%; }
+.brand-intro-running .brand-intro { animation: intro-curtain 2700ms both; }
+.brand-intro-running .brand-intro__final { animation: intro-original 140ms 1890ms ease-out both; }
+
+.brand-intro-running .part-ribbon {
+  transform-origin: 52% 26%;
+  animation: intro-unfold 1300ms cubic-bezier(.3,.06,.12,1) both;
+}
+
+.brand-intro-running .part-shadow {
+  transform-origin: center;
+  animation: intro-ground 900ms 290ms ease-out both;
+}
+
+.brand-intro-running :is(.part-dot1,.part-dot2,.part-dot3) {
+  animation: intro-orbit 735ms cubic-bezier(.3,.08,.13,1) both;
+}
+.brand-intro-running .part-dot1 { animation-delay: 245ms; }
+.brand-intro-running .part-dot2 { animation-delay: 430ms; }
+.brand-intro-running .part-dot3 { animation-delay: 615ms; }
+.brand-intro-running .part-divider {
+  animation: intro-divider 650ms 680ms cubic-bezier(.22,.5,.16,1) both;
+}
+.brand-intro-running .part-ar { animation: intro-ar 760ms 810ms cubic-bezier(.2,.62,.17,1) both; }
+.brand-intro-running .part-en { animation: intro-en 700ms 1050ms cubic-bezier(.2,.62,.17,1) both; }
+
+/* A widening ellipse follows the ribbon's existing curves. The original
+   pixels gradually untwist into place without morphing or redrawing them. */
+@keyframes intro-unfold {
+  0% {
+    opacity: 0;
+    clip-path: ellipse(10% 3% at 46% 1%);
+    transform: translate3d(14%,-3%,0) rotateY(-58deg) rotateZ(-12deg);
+  }
+  18% { opacity: 1; clip-path: ellipse(58% 20% at 52% 8%); }
+  48% {
+    clip-path: ellipse(83% 43% at 46% 17%);
+    transform: translate3d(-2%,0,0) rotateY(13deg) rotateZ(3deg);
+  }
+  78% { clip-path: ellipse(116% 80% at 53% 13%); }
+  100% {
+    opacity: 1;
+    clip-path: ellipse(150% 133% at 50% 12%);
+    transform: none;
+  }
+}
+@keyframes intro-orbit {
+  0% { opacity: 0; transform: translate(-58%,97%) scale(.65); }
+  28% { opacity: .86; transform: translate(-82%,34%) scale(.83); }
+  60% { opacity: 1; transform: translate(-26%,-14%) scale(.96); }
+  84% { transform: translate(2%,-3%) scale(1); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes intro-ground {
+  from { opacity: 0; transform: translateY(6%) scaleX(.72); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes intro-divider {
+  from { opacity: 0; transform: scaleY(.01); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+@keyframes intro-ar {
+  from { opacity: 0; transform: translate3d(4%,11%,0); clip-path: inset(0 0 0 91%); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+@keyframes intro-en {
+  from { opacity: 0; transform: translate3d(-2%,14%,0); clip-path: inset(0 75% 0 0); }
+  to { opacity: 1; transform: none; clip-path: inset(0); }
+}
+@keyframes intro-original { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-curtain {
+  0%, 84% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .show-brand-intro .brand-intro { display: none; }
+  .brand-intro, .brand-intro * { animation: none !important; }
+}
+
+}

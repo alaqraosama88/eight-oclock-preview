@@ -1,0 +1,33 @@
+@layer site-layout {
+/* Company channel: a quiet utility row, not a second campaign. */
+.li-company { color: #0b1730; padding-block: 37px; margin-top: 65px; border-block: 1px solid #dce4ee; }
+.li-company .container { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 7%; align-items: center; width: 100%; max-width: none; padding: 0; margin: 0; }
+.li-company h2 { margin: 0; font-size: clamp(1.8rem,2.5vw,2.4rem); font-weight: 500; line-height: 1.25; letter-spacing: -.03em; text-wrap: balance; }
+.li-company:lang(ar) h2 { letter-spacing: 0; line-height: 1.45; }
+.li-company p { margin: 14px 0 0; max-width: 54ch; color: #5e6b7e; font-size: 1.0625rem; line-height: 1.85; }
+.li-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px 23px; }
+.li-buttons a, .li-updates a { display: inline-flex; align-items: center; min-height: 44px; color: #234db5; font-size: .9375rem; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #b6c7e7; }
+.li-buttons a:first-child { justify-content: center; min-height: 50px; padding: 12px 25px; background: #0b1730; color: #fff; border-radius: 999px; text-decoration: none; text-align: center; transition: background .2s; }
+.li-buttons a:first-child:hover { background: #1d3861; }
+.li-company a:hover { text-decoration-color: currentColor; }
+.li-company a:focus-visible { outline: 3px solid #234db5; outline-offset: 5px; }
+.li-updates { grid-column: 1/-1; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); gap: 28px; list-style: none; padding: 0; margin: 10px 0 0; }
+.li-updates:empty { display: none; }
+.li-updates li { padding-top: 23px; border-top: 1px solid #dce4ee; }
+.li-updates a { margin-top: 13px; }
+.li-updates p { margin: 0; }
+.li-company [hidden] { display: none!important; }
+@media(max-width:800px) {
+  .li-company .container { grid-template-columns: 1fr; gap: 24px; }
+  .li-buttons { justify-content: flex-start; }
+}
+@media(max-width:520px) {
+  .li-company { padding-block: 28px; margin-top: 46px; }
+  .li-company h2 { font-size: 1.8rem; }
+  .li-company p { font-size: 1rem; }
+  .li-buttons { gap: 10px 20px; }
+  .li-buttons a { font-size: .875rem; }
+}
+@media(prefers-reduced-motion:reduce) { .li-buttons a:first-child { transition: none; } }
+
+}
