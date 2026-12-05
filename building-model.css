@@ -1,0 +1,25 @@
+.building-viewport {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  min-inline-size: 0;
+  background-color: #e9eff3;
+}
+.building-viewport > .building-poster,
+.building-viewport > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+.building-viewport > canvas { visibility: hidden; }
+.building-viewport[data-model-ready] > canvas { visibility: visible; }
+.building-viewport[data-model-ready] > .building-poster { opacity: 0; }
+@media print {
+  .building-viewport[data-model-ready] > .building-poster { opacity: 1; }
+  .building-viewport > canvas { display: none; }
+}

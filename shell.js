@@ -14,7 +14,7 @@
       const closeButton = panel.querySelector('.oc-dismiss');
       const primary = panel.querySelector('.oc-primary');
       const services = panel.querySelector('.oc-services');
-      const small = window.matchMedia('(max-width: 720px)');
+      const small = window.matchMedia('(max-width: 800px)');
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       let timer;
 
@@ -38,7 +38,7 @@
         target.focus({ preventScroll: true });
       }
 
-      function closeMenu(animate = true) {
+      function closeMenu(animate = true, restoreFocus = true) {
         if (!dialog.open) return;
         if (animate && !reduced.matches) {
           if (dialog.hasAttribute('data-closing')) return;
@@ -51,6 +51,7 @@
           dialog.removeAttribute('data-closing');
           document.documentElement.classList.remove('oc-modal-open');
           trigger.setAttribute('aria-expanded', 'false');
+          if (restoreFocus) trigger.focus({ preventScroll: true });
         }
       }
 
@@ -73,9 +74,9 @@
         if (event.target === dialog && event.animationName === 'oc-drawer-leave') closeMenu(false);
       });
       dialog.addEventListener('click', event => {
-        if (event.target.closest('a[href]')) closeMenu(false);
+        if (event.target.closest('a[href]')) closeMenu(false, false);
       });
-      window.addEventListener('pagehide', () => closeMenu(false));
+      window.addEventListener('pagehide', () => closeMenu(false, false));
     }
   }
 
