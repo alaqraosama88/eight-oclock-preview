@@ -9,7 +9,7 @@
   if (!serviceLink) return;
 
   const ar = document.documentElement.lang === 'ar';
-  const home = ar ? '/eight-oclock-preview/' : '/eight-oclock-preview/en.html';
+  const home = ar ? '/eight-oclock-preview/ar.html' : '/eight-oclock-preview/';
   const language = ar ? 'ar' : 'en';
   const compact = window.matchMedia('(max-width: 980px)');
   const copy = ar ? {

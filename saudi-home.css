@@ -1,0 +1,65 @@
+
+/* Riyadh landing and service directory */
+#main .ksa-hero { position:relative; isolation:isolate; overflow:hidden; background:#13273a; }
+#main .ksa-skyline { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 54%; z-index:-2; }
+#main .ksa-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(5,19,36,.94),rgba(9,28,46,.67) 42%,rgba(10,28,43,.08) 85%); }
+[dir=rtl] #main .ksa-hero::before { transform:scaleX(-1); }
+#main .ksa-hero-inner { min-height:clamp(440px,64vh,720px); display:flex; align-items:end; box-sizing:border-box; padding-block:clamp(54px,7vw,104px); }
+#main .ksa-hero .model-intro { max-width:50rem; padding:0; }
+#main .ksa-hero h1 { color:white; font-size:clamp(3.1rem,6.6vw,7rem); line-height:1.02; margin:0; }
+#main:lang(ar) .ksa-hero h1 { font-size:clamp(2.7rem,5.6vw,6rem); line-height:1.28; }
+#main .ksa-hero .model-intro__copy { color:#fff; max-width:44ch; }
+#main .ksa-hero .model-actions { display:flex; align-items:center; flex-wrap:wrap; gap:1.4rem; }
+#main .ksa-hero .home-button { background:#fff; color:#10283e; }
+#main .ksa-service-link { color:white; text-decoration:underline; text-underline-offset:.35em; }
+#main .home-operations .home-columns { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); align-items:start; column-gap:clamp(24px,4vw,72px); }
+#main .home-operations .model-explorer { margin-top:1.8rem; width:100%; min-width:0; }
+#main .home-operations .building-viewport { height:clamp(220px,28vw,400px); }
+#main .field-services { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 18px; border:0; }
+#main .field-service { display:block; padding:0 0 14px; height:100%; }
+#main .field-service img { display:block; width:100%; height:auto; aspect-ratio:1.55; object-fit:cover; margin-bottom:12px; }
+#main .field-service h3 { font-size:clamp(1.05rem,1.5vw,1.45rem); }
+#main .field-service p { font-size:.94rem; line-height:1.55; }
+@media(max-width:800px){
+ #main .home-operations .home-columns { grid-template-columns:minmax(0,1fr); gap:26px; }
+ #main .home-operations .home-section-intro { display:contents; }
+ #main .home-operations .model-explorer { order:3; margin-top:0; }
+ #main .home-operations .building-viewport { height:clamp(230px,56vw,350px); }
+ #main .ksa-hero-inner { min-height:clamp(440px,62svh,590px); padding-block:42px; }
+ #main .ksa-hero::before { background:linear-gradient(0deg,rgba(5,19,36,.98),rgba(5,19,36,.7) 48%,rgba(5,19,36,.08)); }
+ #main .ksa-skyline { object-position:58% center; }
+ #main .field-services { gap:22px 14px; }
+}
+
+#main .ksa-hero .model-intro h1 {
+  max-inline-size: 13ch;
+  color: #fff;
+  font-size: clamp(2.7rem, 6vw, 6.2rem);
+  line-height: 1.07;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+#main:lang(ar) .ksa-hero .model-intro h1 {
+  max-inline-size: 11em;
+  font-size: clamp(2.45rem, 5.5vw, 5.75rem);
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+#main .ksa-hero .model-intro__copy { max-inline-size: 44ch; line-height: 1.6; }
+#main:lang(ar) .ksa-hero .model-intro__copy { line-height: 1.8; }
+
+/* Keep the entire architectural subject visible at both reading directions. */
+#main .ksa-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.16fr); background:#12232d; }
+#main .ksa-hero::before { display:none; }
+#main .ksa-skyline { grid-area:1/2; position:static; z-index:auto; width:100%; height:auto; align-self:center; object-fit:contain; }
+#main .ksa-hero-inner { grid-area:1/1; width:100%; min-height:0; align-items:center; margin:0; padding:clamp(28px,5vw,80px); }
+#main .ksa-hero .model-intro h1 { font-size:clamp(2.5rem,4.7vw,5.4rem); }
+#main .field-service img { aspect-ratio: 1.22; }
+#main .field-service img[src*="saudi-crew"] { object-fit:contain; background:#e8edeb; }
+#main :is(.home-company figure,.home-advisory-photo) { aspect-ratio:1; }
+@media(max-width:760px) {
+ #main .ksa-hero { grid-template-columns:1fr; }
+ #main .ksa-skyline { grid-area:1/1; }
+ #main .ksa-hero-inner { grid-area:2/1; padding:25px var(--oc-gutter,20px) 30px; }
+ #main .ksa-hero .model-intro h1 { max-inline-size:19ch; }
+}

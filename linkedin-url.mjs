@@ -8,5 +8,5 @@ export function publicPostLink(input) {
   const path = u.pathname.replace(/\/$/, '');
   if (!/^\/feed\/update\/urn:li:(?:activity|share|ugcPost):\d+$/i.test(path) &&
       !/^\/posts\/[a-zA-Z0-9_%.-]+[_-](?:activity|ugcPost|share)-\d+(?:-[a-zA-Z0-9_-]+)?$/i.test(path)) return '';
-  return 'https://www.linkedin.com'+path+'/eight-oclock-preview/';
+  return 'https://www.linkedin.com'+path+'/eight-oclock-preview/ar.html';
 }

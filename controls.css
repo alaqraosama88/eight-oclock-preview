@@ -4,7 +4,7 @@ html[data-cms-slug] {
   --control-radius: .625rem;
   --control-text: 1rem;
   --control-primary: #234db5;
-  --control-hover: #183d99;
+  --control-hover: #263632;
   --control-ink: #0b1730;
   --control-border: #c7d2e1;
   --control-focus: #6a92ef;
@@ -64,7 +64,7 @@ html[data-cms-slug] :where(
   .sp-action, .submission-button, .brief-primary,
   .portfolio-pages .portfolio-cta > a, .service-nav__contact,
   .li-buttons > a:first-child
-):active { background: #102b70; border-color: #102b70; }
+):active { background: #192622; border-color: #192622; }
 
 /* Reverse buttons retain their contrast in navy and blue sections. */
 html[data-cms-slug] :where(
@@ -74,11 +74,11 @@ html[data-cms-slug] :where(
 html[data-cms-slug] :where(
   .light-link, .pf-cta .pf-button, .portfolio-pages .portfolio-cta > a,
   .sp-about-article .sp-action
-):hover { background: #edf3ff; border-color: #edf3ff; color: var(--control-ink); }
+):hover { background: #f4f5f3; border-color: #f4f5f3; color: var(--control-ink); }
 html[data-cms-slug] :where(
   .light-link, .pf-cta .pf-button, .portfolio-pages .portfolio-cta > a,
   .sp-about-article .sp-action
-):active { background: #dce7fc; border-color: #dce7fc; color: var(--control-ink); }
+):active { background: #e7ebe7; border-color: #e7ebe7; color: var(--control-ink); }
 
 /* The header uses the same construction in a compact size. */
 html[data-cms-slug] .site-head .mast-contact {
@@ -131,7 +131,7 @@ html[data-cms-slug] :where(
   .text-link, .inline-link, .pf-explore, .pf-service-link, .pc-related > a,
   .brief-option, .brief-close, .brief-back, .brief-review-message,
   .li-buttons > a:not(:first-child), .li-updates a
-):hover { color: #112b67; text-decoration-color: currentColor; }
+):hover { color: #273b35; text-decoration-color: currentColor; }
 html[data-cms-slug] .card-link {
   display: inline-flex;
   align-items: center;

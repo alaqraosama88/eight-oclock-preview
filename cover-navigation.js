@@ -5,7 +5,7 @@
     if (!address) return '';
     const url = new URL(address, location.href);
     if (url.origin !== location.origin) return '';
-    return url.pathname.replace(/\/index\.html$/, '/eight-oclock-preview/').replace(/\.html$/, '').replace(/\/$/, '');
+    return url.pathname.replace(/\/index\.html$/, '/eight-oclock-preview/ar.html').replace(/\.html$/, '').replace(/\/$/, '');
   }
 
   function coverFor(otherPage) {

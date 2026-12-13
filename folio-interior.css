@@ -38,7 +38,7 @@
   font-weight:650; line-height:1.5; color:white; background:var(--page-blue); text-align:center; text-decoration:none; cursor:pointer;
   transition:background-color .18s ease,color .18s ease;
 }
-#main.folio-interior :is(.folio-pill,.submission-button):hover {background:#173da9}
+#main.folio-interior :is(.folio-pill,.submission-button):hover {background:#263632}
 #main.folio-interior :is(.folio-inline,.brief-option) {display:inline-flex; align-items:center; min-height:44px; width:fit-content; padding:.3rem 0; color:var(--page-blue); background:transparent; border:0; border-radius:0; font:inherit; font-size:1rem; font-weight:650; line-height:1.5; text-align:start; text-decoration:underline; text-underline-offset:.3em; cursor:pointer}
 
 /* Service detail. The cropped photograph and the scope sit on opposite sides of a single spread. */
@@ -52,7 +52,7 @@
 #main.folio-interior .field-service-intro p {font-size:clamp(1.1rem,1.65vw,1.7rem); letter-spacing:-.025em; line-height:1.5; color:#fff; max-width:33ch}
 :lang(ar) #main.folio-interior .field-service-intro p {line-height:1.8; letter-spacing:0}
 #main.folio-interior .field-service-intro .folio-pill {background:white; color:var(--page-ink)}
-#main.folio-interior .field-service-intro .folio-pill:hover {background:#e7efff}
+#main.folio-interior .field-service-intro .folio-pill:hover {background:#eef1ee}
 .field-reading {display:grid; align-items:start; grid-template-columns:minmax(0,1.95fr) minmax(0,1fr); column-gap:clamp(2.5rem,7vw,7.5rem); padding-block:var(--page-space)}
 .field-body,.field-related {min-width:0}
 #main.folio-interior .field-scope h2 {max-width:24ch; margin-block-end:clamp(1.4rem,3vw,3rem)}
@@ -71,7 +71,7 @@
 .folio-directory {display:grid; align-content:start}
 #main.folio-interior .folio-directory .pc-side-title {color:var(--page-ink); font-size:1.06rem; padding-block:.1rem 1rem}
 #main.folio-interior .folio-directory a {display:flex; align-items:center; min-height:3rem; padding-block:.6rem; border-top:1px solid var(--page-rule); font-size:1rem; font-weight:550; line-height:1.5; text-decoration:none}
-#main.folio-interior .folio-directory a:is(:hover,:focus-visible) {color:var(--page-blue); text-decoration:underline; text-underline-offset:.25em}
+#main.folio-interior .folio-directory a:is(:hover,:focus-visible) {color:#273b35; text-decoration:underline; text-underline-offset:.25em}
 .field-related .folio-more {border-top:1px solid var(--page-rule); padding-block-start:.5rem}
 
 /* Company, recruitment and contact. */
@@ -163,3 +163,6 @@
 @media(prefers-reduced-motion:reduce) {
   #main.folio-interior *,#main.folio-interior *::before,#main.folio-interior *::after {scroll-behavior:auto!important; transition:none!important; animation:none!important}
 }
+
+#main.folio-interior :is(.folio-service-photo,.folio-about-photo,.folio-career-photo):has(img[src*="/saudi/"]) { aspect-ratio:auto; align-self:center; }
+#main.folio-interior :is(.folio-service-photo,.folio-about-photo,.folio-career-photo) img[src*="/saudi/"] { position:static; display:block; width:100%; height:auto; max-height:70vh; object-fit:contain; }

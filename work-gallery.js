@@ -36,7 +36,7 @@
   function filterEntries() {
     const words = normalize(search.value).split(/\s+/);
     for (const entry of records) {
-      const content = normalize(entry.textContent + ' ' + (entry.querySelector('img')?.alt || ''));
+      const content = normalize((entry.dataset.alias || '') + ' ' + entry.textContent + ' ' + (entry.querySelector('img')?.alt || ''));
       entry.hidden = !words.every(word => content.includes(word));
     }
     const count = records.filter(entry => !entry.hidden).length;

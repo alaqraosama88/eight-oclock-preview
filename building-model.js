@@ -100,7 +100,7 @@
       const w=host.clientWidth,h=host.clientHeight;
       if (!w || !h) return;
       ratio=Math.min(window.devicePixelRatio||1,2);
-      scale=Math.min(w/width,h/height);
+      scale=Math.min(w/width,h/height)*1.08;
       left=(w-width*scale)/2; top=(h-height*scale)/2;
       const nextW=Math.round(w*ratio),nextH=Math.round(h*ratio);
       if (canvas.width!==nextW || canvas.height!==nextH) {
@@ -130,6 +130,60 @@
         });
       }));
     }
+    const arabic = document.documentElement.lang === 'ar';
+    const expand = document.createElement('button');
+    expand.className = 'model-expand';
+    expand.type = 'button';
+    expand.textContent = arabic ? 'تكبير المجسّم' : 'View detail';
+    expand.setAttribute('aria-haspopup','dialog');
+    host.append(expand);
+    expand.addEventListener('click', () => {
+      const dialog = document.createElement('dialog');
+      dialog.className = 'model-detail';
+      dialog.setAttribute('aria-label',arabic ? 'تفاصيل المبنى' : 'Building detail');
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = arabic ? 'إغلاق' : 'Close';
+      const pane = document.createElement('div');
+      pane.className = 'model-detail-pane';
+      const image = poster.cloneNode();
+      image.className = '';
+      if (layers) {
+        const still = document.createElement('canvas');
+        still.width = layers[0].naturalWidth;
+        still.height = layers[0].naturalHeight;
+        const brush = still.getContext('2d');
+        brush.scale(still.width / width, still.height / height);
+        brush.fillStyle = '#e9eff3';
+        brush.fillRect(0,0,width,height);
+        states[getState()].forEach(([x,y,opacity],i) => {
+          brush.globalAlpha = opacity;
+          brush.drawImage(layers[i],x,y,width,height);
+        });
+        image.src = still.toDataURL('image/webp',.95);
+      }
+      const zoom = document.createElement('button');
+      zoom.type = 'button';
+      zoom.textContent = arabic ? 'تكبير' : 'Zoom in';
+      zoom.setAttribute('aria-pressed','false');
+      zoom.onclick = () => {
+        const active = pane.classList.toggle('is-zoomed');
+        zoom.setAttribute('aria-pressed',String(active));
+        zoom.textContent = active ? (arabic ? 'تصغير' : 'Zoom out') : (arabic ? 'تكبير' : 'Zoom in');
+        pane.scrollLeft = (pane.scrollWidth-pane.clientWidth)/2 * (arabic ? -1 : 1);
+        pane.scrollTop = (pane.scrollHeight-pane.clientHeight)/2;
+      };
+      const controls = document.createElement('div');
+      controls.className = 'model-detail-controls';
+      controls.append(zoom,close);
+      close.onclick = () => dialog.close();
+      dialog.addEventListener('close',() => {dialog.remove();expand.focus();},{once:true});
+      pane.append(image);
+      dialog.append(controls,pane);
+      document.body.append(dialog);
+      dialog.showModal();
+      close.focus();
+    });
     new MutationObserver(sync).observe(host,{attributes:true,attributeFilter:['data-state']});
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
     else window.addEventListener('resize', resize);

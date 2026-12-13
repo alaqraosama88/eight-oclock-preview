@@ -195,3 +195,10 @@ html main.work-gallery .wg-information > summary h2 { font-size: clamp(1.25rem, 
   .wg-service-detail { align-items:flex-start; flex-direction:column; gap:.25rem; }
 }
 @media(prefers-reduced-motion:reduce) { .work-gallery *, .work-gallery *::before, .work-gallery *::after { scroll-behavior:auto; animation:none; transition:none; } }
+
+.wg-related-grid .supply-format { border-top:1px solid var(--wg-line);padding-block:1.3rem }
+html main.work-gallery .wg-case-retail .wg-title{font-size:clamp(2.4rem,4.85vw,5rem);max-width:18ch;line-height:1.07}
+html:lang(ar) main.work-gallery .wg-case-retail .wg-title{font-size:clamp(2rem,4vw,4.15rem);line-height:1.35;max-width:20ch}
+html main.work-gallery .wg-case-retail .wg-case-photo img{object-fit:cover}
+html main.work-gallery .wg-related-grid h3{line-height:1.4}
+html:lang(ar) main.work-gallery .wg-related-grid p{line-height:1.8}
